@@ -10,10 +10,13 @@ import (
 
 //go:embed all:frontend/dist
 var assets embed.FS
+var config *Config
 
 func main() {
 	// Create an instance of the app structure
 	app := NewApp()
+
+	config = LoadConfig()
 
 	// Create application with options
 	err := wails.Run(&options.App{

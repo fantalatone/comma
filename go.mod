@@ -33,6 +33,7 @@ require (
 	golang.org/x/net v0.54.0 // indirect
 	golang.org/x/sys v0.44.0 // indirect
 	golang.org/x/text v0.37.0 // indirect
+	gopkg.in/ini.v1 v1.67.3 // direct
 )
 
 // replace github.com/wailsapp/wails/v2 v2.13.0 => C:\Users\Arda\go\pkg\mod
