@@ -1,23 +1,22 @@
 import './style.css';
 import './app.css';
 
-import logo from './assets/images/logo-universal.png';
+import { IsSetupDone, SelectDirectory, RetrieveProjects } from '../wailsjs/go/main/App';
 
-// Setup the greet function
+const app = document.querySelector("#app");
 
-document.querySelector('#app')!.innerHTML = `
-    <img id="logo" class="logo">
-      <div class="result" id="result">Please enter your name below 👇</div>
-      <div class="input-box" id="input">
-        <input class="input" id="name" type="text" autocomplete="off" />
-        <button class="btn" onclick="greet()">Greet</button>
-      </div>
-    </div>
-`;
-(document.getElementById('logo') as HTMLImageElement).src = logo;
+while (await !IsSetupDone()) {
+  await SelectDirectory();
+}
 
-let nameElement = (document.getElementById("name") as HTMLInputElement);
-nameElement.focus();
+let directories = await RetrieveProjects();
+
+directories.forEach(project_dir => {
+  let list_element = document.createElement("p");
+
+  list_element.innerHTML = project_dir;
+  app?.appendChild(list_element);
+});
 
 declare global {
     interface Window {

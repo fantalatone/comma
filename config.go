@@ -8,7 +8,9 @@ import (
 
 // Config struct
 type Config struct {
-	test_config_value string
+	setup bool
+
+	projects_directory string
 }
 
 func LoadConfig() *Config {
@@ -24,7 +26,8 @@ func LoadConfig() *Config {
 	}
 
 	return &Config{
-		test_config_value: cfg.Section("config").Key("test_config_value").String(),
+		setup:              cfg.Section("").Key("setup").MustBool(),
+		projects_directory: cfg.Section("config").Key("projects_directory").String(),
 	}
 }
 
