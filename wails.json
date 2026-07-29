@@ -9,5 +9,8 @@
   "author": {
     "name": "FantaLaTone",
     "email": "fantalatone@gmail.com"
+  },
+  "info": {
+    "projectVersion": "0.0.1"
   }
 }
