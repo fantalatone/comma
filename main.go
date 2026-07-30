@@ -14,9 +14,9 @@ var config *Config
 
 func main() {
 	// Create an instance of the app structure
-	app := NewApp()
+	config = loadConfig()
 
-	config = LoadConfig()
+	app := newApp()
 
 	// Create application with options
 	err := wails.Run(&options.App{

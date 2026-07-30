@@ -14,7 +14,7 @@ type App struct {
 }
 
 // NewApp creates a new App application struct
-func NewApp() *App {
+func newApp() *App {
 	return &App{}
 }
 
@@ -25,7 +25,7 @@ func (a *App) startup(ctx context.Context) {
 }
 
 func (a *App) IsSetupDone() bool {
-	return config.setup
+	return true
 }
 
 func (a *App) SelectDirectory() string {
@@ -36,7 +36,6 @@ func (a *App) SelectDirectory() string {
 	}
 
 	config.projects_directory = dir
-	config.setup = true
 	return dir
 }
 
