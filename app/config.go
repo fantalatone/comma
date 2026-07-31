@@ -1,10 +1,9 @@
-package main
+package app
 
 import (
 	"gopkg.in/ini.v1"
 )
 
-// Config struct
 type Config struct {
 	config_version int
 
@@ -12,7 +11,7 @@ type Config struct {
 	engines_directory  string
 }
 
-func loadConfig() *Config {
+func LoadConfig() *Config {
 	ini.PrettyFormat = false
 
 	data, err := ini.Load("./config.ini")
@@ -54,8 +53,4 @@ func createDefaultConfig() *Config {
 	}
 
 	return config
-}
-
-func checkConfigValidity() bool {
-	return (config.engines_directory == "" || config.projects_directory == "")
 }
