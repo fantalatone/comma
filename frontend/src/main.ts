@@ -1,25 +1,34 @@
 import './style.css';
 import './app.css';
 
-import { IsSetupDone, SelectDirectory, RetrieveProjects } from '../wailsjs/go/main/App';
+import { IsConfigValid, GetProjectsDirectory, GetEnginesDirectory, RetrieveProjects, OpenProject } from '../wailsjs/go/main/App';
 
-const app = document.querySelector("#app");
+const root: Element = document.querySelector("#root")!;
 
-while (await !IsSetupDone()) {
-  await SelectDirectory();
+const alterElement = (query: string, template: string) => document.querySelector(query)!.innerHTML = template;
+const projectEntryElement = (project_name: string, callback: any) => {
+    let new_node = document.createElement("p");
+    new_node.appendChild(document.createTextNode(`Project Name: ${project_name}`));
+    let open_project_button = document.createElement("button");
+    open_project_button.innerText = "Open";
+    open_project_button.addEventListener("click", _ => OpenProject(project_name));
+    new_node.appendChild(open_project_button);
+    return new_node;
 }
 
-let directories = await RetrieveProjects();
+if (await IsConfigValid()) {
+    root.innerHTML = "Your config file is broken!"
+}
 
-directories.forEach(project_dir => {
-  let list_element = document.createElement("p");
+const projects_directory : string = await GetProjectsDirectory();
+const engines_directory : string = await GetEnginesDirectory();
 
-  list_element.innerHTML = project_dir;
-  app?.appendChild(list_element);
+alterElement("#projects_directory", `Projects Directory: ${projects_directory}`);
+alterElement("#engines_directory", `Engines Directory: ${engines_directory}`);
+
+let projects = await RetrieveProjects();
+projects.forEach(project => {
+    root.appendChild(projectEntryElement(project, () => {
+        console.log("Hi")
+    }));
 });
-
-declare global {
-    interface Window {
-        greet: () => void;
-    }
-}

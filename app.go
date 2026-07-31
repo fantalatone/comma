@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"os"
+	"path"
 
 	"github.com/wailsapp/wails/v2/pkg/runtime"
 )
@@ -24,18 +25,25 @@ func (a *App) startup(ctx context.Context) {
 	a.ctx = ctx
 }
 
-func (a *App) IsSetupDone() bool {
-	return true
+func (a *App) IsConfigValid() bool {
+	return checkConfigValidity()
 }
 
-func (a *App) SelectDirectory() string {
+func (a *App) GetProjectsDirectory() string {
+	return config.projects_directory
+}
+
+func (a *App) GetEnginesDirectory() string {
+	return config.engines_directory
+}
+
+func (a *App) ChooseDirectory() string {
 	dir, err := runtime.OpenDirectoryDialog(a.ctx, runtime.OpenDialogOptions{})
 
 	if err != nil {
 		fmt.Printf("Something went wrong")
 	}
 
-	config.projects_directory = dir
 	return dir
 }
 
@@ -49,7 +57,19 @@ func (a *App) RetrieveProjects() []string {
 	directories := []string{}
 
 	for _, e := range entries {
-		directories = append(directories, e.Name())
+
+		path_to_project := path.Join(config.projects_directory, e.Name())
+
+		_, err = os.Stat(path.Join(path_to_project, "project.godot"))
+		if err == nil {
+			directories = append(directories, e.Name())
+		}
 	}
 	return directories
+}
+
+func (a *App) OpenProject(project string) {
+	path_to_project := path.Join(config.projects_directory, project)
+
+	println(path_to_project)
 }

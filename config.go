@@ -55,3 +55,7 @@ func createDefaultConfig() *Config {
 
 	return config
 }
+
+func checkConfigValidity() bool {
+	return (config.engines_directory == "" || config.projects_directory == "")
+}
