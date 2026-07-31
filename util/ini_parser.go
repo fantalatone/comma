@@ -1,7 +1,7 @@
 package util
 
 import (
-	"gocomma/types"
+	"comma/types"
 	"path"
 	"regexp"
 	"strings"

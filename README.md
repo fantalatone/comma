@@ -1,10 +1,10 @@
-# gocomma
+# comma
 
 A Godot project & editor management tool.
 
 ## FAQ
 
-* ### What is the meaning of the "gocomma"?
+* ### What is the meaning of the "comma"?
     A really bad joke. Instead of managing one Go(dot), we manage multiple Go(dot)s, so instead of using dot we use comma.
 
 * ### Why a new editor management tool?

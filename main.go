@@ -3,7 +3,7 @@ package main
 import (
 	"embed"
 
-	"gocomma/app"
+	"comma/app"
 
 	"github.com/wailsapp/wails/v2"
 	"github.com/wailsapp/wails/v2/pkg/options"
@@ -19,7 +19,7 @@ func main() {
 
 	// Create application with options
 	err := wails.Run(&options.App{
-		Title:  "gocomma",
+		Title:  "comma",
 		Width:  1024,
 		Height: 768,
 		AssetServer: &assetserver.Options{

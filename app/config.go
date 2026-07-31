@@ -41,7 +41,7 @@ func createDefaultConfig() *Config {
 	}
 
 	data := ini.Empty()
-	data.Section("").Comment = "gocomma config file"
+	data.Section("").Comment = "comma config file"
 	data.Section("").Key("config_version").SetValue("1")
 	data.Section("application").Key("projects_directory").SetValue("")
 	data.Section("application").Key("engines_directory").SetValue("")
