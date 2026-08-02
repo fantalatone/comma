@@ -1,20 +1,26 @@
 <script lang="ts" setup>
+import { ref } from "vue";
+import { OpenProject, RetrieveProjects } from "./wails/wailsjs/go/api/API";
+
+const projects = ref([] as string[]);
+RetrieveProjects().then(list => {
+    list.forEach(project => projects.value.push(project));
+})
+
+async function openProjectWrapper(project: string) {
+    await OpenProject(project);
+}
 </script>
 
 <template>
     <h2>comma</h2>
+
+    <ul>
+        <li v-for="project in projects">
+            {{ project }} <button @click="() => openProjectWrapper(project)">Open Project</button>
+        </li>
+    </ul>
 </template>
 
 <style>
-#logo {
-    display: block;
-    width: 50%;
-    height: 50%;
-    margin: auto;
-    padding: 10% 0 0;
-    background-position: center;
-    background-repeat: no-repeat;
-    background-size: 100% 100%;
-    background-origin: content-box;
-}
 </style>

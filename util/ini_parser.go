@@ -25,15 +25,16 @@ func ParseProject(project_directory string) *types.Project {
 	features := strings.Split(rawFeatures, "\", \"")
 
 	return &types.Project{
-		Name:          data.Section("application").Key("config/name").MustString(""),
-		EngineVersion: features[0],
-		AbsolutePath:  project_directory,
+		Name:         data.Section("application").Key("config/name").MustString(""),
+		Engine:       getEngineName(features[0], data.HasSection("dotnet")),
+		AbsolutePath: project_directory,
 	}
 }
 
 func ParseEngine(engine_path string) *types.Engine {
 
-	engine_path = strings.ReplaceAll(path.Clean(engine_path), "\\", "/")
+	engine_path = path.Clean(engine_path)
+
 	engine_name := path.Base(engine_path)
 
 	regex := regexp.MustCompile(`([0-9]+(\.[0-9]+)+)`)
@@ -42,9 +43,17 @@ func ParseEngine(engine_path string) *types.Engine {
 	mono := strings.Contains(engine_name, "mono")
 
 	return &types.Engine{
-		Name:         "Godot " + version,
+		Name:         getEngineName(version, mono),
 		Version:      version,
 		AbsolutePath: engine_path,
-		MonoSupport:  mono,
+		Mono:         mono,
 	}
+}
+
+func getEngineName(version string, mono bool) string {
+	name := "Godot " + version
+	if mono {
+		name += " Mono"
+	}
+	return name
 }
